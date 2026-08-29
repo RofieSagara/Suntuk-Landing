@@ -1,23 +1,27 @@
-import Link from "next/link"
+import Link from 'next/link';
 
-import { Button } from "../button/Button"
-import { CTABanner } from "../cta/CTABanner"
-import { Section } from "../layout/Section"
+import { AppConfig } from '../utils/AppConfig';
+import { Button } from '../button/Button';
+import { GooglePlayIcon } from '../button/GooglePlayIcon';
+import { CTABanner } from '../cta/CTABanner';
 
 const Banner = () => (
-    <Section>
-        <CTABanner
-            title="Suntuk now on Google Playstore"
-            subtitle="Download Now"
-            button={
-                <Link href="https://play.google.com/store/apps/details?id=com.bld.suntuk">
-                    <a>
-                        <Button>Download</Button>
-                    </a>
-                </Link>
-            }
-        />
-    </Section>
-)
+  <section className="night relative pb-24 pt-8">
+    <div className="mx-auto max-w-6xl px-6">
+      <CTABanner
+        title="Suntuk sudah tersedia di Google Play"
+        subtitle="Download sekarang"
+        button={
+          <Link href={AppConfig.play_store_url} aria-label="Download Suntuk di Google Play">
+            <Button xl>
+              <GooglePlayIcon />
+              Download di Google Play
+            </Button>
+          </Link>
+        }
+      />
+    </div>
+  </section>
+);
 
-export { Banner }
+export { Banner };

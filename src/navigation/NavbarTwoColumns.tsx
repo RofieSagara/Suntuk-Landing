@@ -10,9 +10,7 @@ type INavbarProps = {
 const NavbarTwoColumns = (props: INavbarProps) => (
   <div className="flex flex-wrap justify-between items-center">
     <div>
-      <Link href="/">
-        <a>{props.logo}</a>
-      </Link>
+      <Link href="/">{props.logo}</Link>
     </div>
 
     <nav>
@@ -24,11 +22,11 @@ const NavbarTwoColumns = (props: INavbarProps) => (
     <style jsx>
       {`
         .navbar :global(li:not(:first-child)) {
-          @apply mt-0;
+          margin-top: 0;
         }
 
         .navbar :global(li:not(:last-child)) {
-          @apply mr-5;
+          margin-right: 1.25rem;
         }
       `}
     </style>

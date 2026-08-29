@@ -1,91 +1,76 @@
+import { Meta } from "../../layout/Meta"
+import { AppConfig } from "../../utils/AppConfig"
+
 const ChildSafetyPolicy = () => {
-    const appName = "Suntuk";
-    const developerName = "Bukan Lantai Dasar"; // Replace with actual developer name
-    const contactEmail = "hello@suntuk.xyz"; // Replace with your email
+    const appName = AppConfig.site_name
+    const developerName = "Bukan Lantai Dasar"
+    const contactEmail = AppConfig.contact_email
 
     return (
         <div className="max-w-3xl mx-auto px-4 py-8">
+            <Meta
+                title="Kebijakan Keamanan Anak & CSAE - Suntuk"
+                description="Kebijakan keamanan anak dan pelaporan CSAE untuk aplikasi Suntuk."
+                canonical={`${AppConfig.canonical_url}safety/`}
+            />
+
             <h1 className="text-3xl font-bold mb-6 text-gray-800">
-                Child Safety & CSAE Policy for {appName}
+                Kebijakan Keamanan Anak & CSAE untuk {appName}
             </h1>
 
             <div className="mb-8">
                 <p className="text-lg text-gray-600 mb-4">
-                    At {appName}, we are committed to protecting children from sexual abuse, exploitation (CSAE),
-                    and harm. Our platform strictly prohibits any content or behavior that endangers minors.
+                    {appName} melarang segala konten atau perilaku yang membahayakan anak, termasuk
+                    materi eksploitasi seksual anak (CSAM), grooming, dan sexualisasi pengguna di
+                    bawah umur.
                 </p>
             </div>
 
             <section className="mb-8">
-                <h2 className="text-xl font-semibold mb-4 text-gray-800">1. Zero Tolerance for CSAE</h2>
+                <h2 className="text-xl font-semibold mb-4 text-gray-800">1. Larangan Konten CSAE</h2>
                 <ul className="list-disc pl-6 space-y-2 text-gray-700">
-                    <li>{appName} does not allow:
+                    <li>{appName} tidak mengizinkan:
                         <ul className="list-[circle] pl-6 mt-2 space-y-2">
-                            <li>Child sexual abuse material (CSAM) or links to such content</li>
-                            <li>Grooming, predatory behavior, or sexualization of minors</li>
-                            <li>Sharing of sexually explicit content involving underage users</li>
+                            <li>Materi eksploitasi seksual anak (CSAM) atau tautan ke konten tersebut</li>
+                            <li>Grooming, perilaku predator, atau sexualisasi anak di bawah umur</li>
+                            <li>Berbagi konten seksual eksplisit yang melibatkan pengguna di bawah umur</li>
                         </ul>
                     </li>
-                    <li>Violations will result in <strong>immediate account termination</strong>, content removal,
-                        and reporting to law enforcement and the <a
-                            href="https://report.cybertip.org/"
-                            className="text-blue-600 hover:underline"
-                            target="_blank"
-                            rel="noopener noreferrer">
-                            National Center for Missing & Exploited Children (NCMEC)
-                        </a></li>
+                    <li>Pelanggaran kebijakan ini ditindaklanjuti melalui peninjauan laporan dan
+                        pengambilan tindakan pada akun terkait.</li>
                 </ul>
             </section>
 
             <section className="mb-8">
-                <h2 className="text-xl font-semibold mb-4 text-gray-800">2. Reporting CSAE</h2>
+                <h2 className="text-xl font-semibold mb-4 text-gray-800">2. Cara Melaporkan</h2>
                 <div className="space-y-3 text-gray-700">
                     <div>
-                        <h3 className="font-medium mb-1">In-app reporting:</h3>
-                        <p>Tap the "Report" button on profiles, posts, or messages to flag harmful content.</p>
+                        <h3 className="font-medium mb-1">Laporan dalam aplikasi:</h3>
+                        <p>Tekan tombol &quot;Report&quot; pada profil, post, atau pesan untuk menandai konten yang bermasalah.</p>
                     </div>
                     <div>
                         <h3 className="font-medium mb-1">Email:</h3>
-                        <p>Send detailed reports to <a
+                        <p>Kirim laporan detail ke <a
                             href={`mailto:${contactEmail}`}
                             className="text-blue-600 hover:underline">
                             {contactEmail}
-                        </a> with evidence (screenshots, timestamps).</p>
-                    </div>
-                    <div>
-                        <h3 className="font-medium mb-1">NCMEC:</h3>
-                        <p>We forward all CSAE-related reports to <a
-                            href="https://report.cybertip.org/"
-                            className="text-blue-600 hover:underline"
-                            target="_blank"
-                            rel="noopener noreferrer">
-                            NCMEC's CyberTipline
-                        </a> within 24 hours.</p>
+                        </a> beserta bukti (tangkapan layar, waktu kejadian).</p>
                     </div>
                 </div>
             </section>
 
-            <section className="mb-8">
-                <h2 className="text-xl font-semibold mb-4 text-gray-800">3. Age Restrictions & Safety Measures</h2>
-                <ul className="list-disc pl-6 space-y-2 text-gray-700">
-                    <li>Users must be <strong>18+</strong> to access dating features</li>
-                    <li>We use automated tools and human moderation to detect and block CSAM</li>
-                    <li>Accounts posing risks to minors are permanently banned</li>
-                </ul>
-            </section>
-
-            <section className="mb-8">
-                <h2 className="text-xl font-semibold mb-4 text-gray-800">4. Legal Compliance</h2>
+            <section>
+                <h2 className="text-xl font-semibold mb-4 text-gray-800">3. Bukan Layanan Darurat</h2>
                 <p className="text-gray-700">
-                    We comply with global child protection laws, including Indonesia's <strong>Child Protection Act (UU No. 35/2014)</strong>
-                    and the <strong>U.S. PROTECT Act</strong>.
+                    {appName} bukan layanan terapi atau bantuan darurat. Jika kamu atau orang lain
+                    dalam bahaya, hubungi layanan darurat atau otoritas setempat.
                 </p>
             </section>
 
-            <section>
-                <h2 className="text-xl font-semibold mb-4 text-gray-800">5. Contact Us</h2>
+            <section className="mt-8">
+                <h2 className="text-xl font-semibold mb-4 text-gray-800">4. Kontak</h2>
                 <p className="text-gray-700">
-                    For child safety concerns, email {' '}
+                    Untuk masalah keamanan anak, kirim email ke {' '}
                     <a
                         href={`mailto:${contactEmail}`}
                         className="text-blue-600 hover:underline">
@@ -96,12 +81,11 @@ const ChildSafetyPolicy = () => {
 
             <div className="mt-8 p-4 bg-blue-50 rounded-lg">
                 <p className="text-sm text-gray-600">
-                    Developer: {developerName}<br />
-                    Last updated: {new Date().toLocaleDateString()}
+                    Pengembang: {developerName}
                 </p>
             </div>
         </div>
-    );
-};
+    )
+}
 
-export default ChildSafetyPolicy;
+export default ChildSafetyPolicy
