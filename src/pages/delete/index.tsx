@@ -1,52 +1,47 @@
-import Link from "next/link"
-
-import { Background } from "../../background/Background"
-import { Meta } from "../../layout/Meta"
-import { Section } from "../../layout/Section"
-import { NavbarTwoColumns } from "../../navigation/NavbarTwoColumns"
-import { Logo } from "../../templates/Logo"
-import { AppConfig } from "../../utils/AppConfig"
+import { Meta } from '../../layout/Meta';
+import { PageShell } from '../../layout/PageShell';
+import { AppConfig } from '../../utils/AppConfig';
 
 const Delete = () => (
-    <Background color="bg-gray-100">
-        <Meta
-            title="Hapus Akun Suntuk"
-            description="Cara mengirim permintaan penghapusan akun dan data Suntuk."
-            canonical={`${AppConfig.canonical_url}delete/`}
-        />
-        <Section yPadding="py-6">
-            <NavbarTwoColumns logo={<Logo xl />}>
-                <li>
-                    <Link href={AppConfig.play_store_url}>Download</Link>
-                </li>
-            </NavbarTwoColumns>
-        </Section>
+  <PageShell>
+    <Meta
+      title="Hapus Akun Suntuk"
+      description="Cara mengirim permintaan penghapusan akun dan data Suntuk."
+      canonical={`${AppConfig.canonical_url}delete/`}
+    />
 
-        <Section yPadding="pt-20 pb-32" title="Hapus akun dan data">
-            <div className="max-w-2xl mx-auto text-center text-xl leading-8">
-                <p>
-                    {"Untuk menghapus akun dan data Suntuk, kirim permintaan ke "}
-                    <a
-                        href={`mailto:${AppConfig.contact_email}?subject=Delete%20Account`}
-                        className="text-primary-500 hover:underline">
-                        {AppConfig.contact_email}
-                    </a>
-                    {"."}
-                </p>
-                <p className="mt-4">
-                    {"Proses penghapusan akan diproses sesuai dengan "}
-                    <a
-                        href={AppConfig.privacy_policy_url}
-                        className="text-primary-500 hover:underline"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        Kebijakan Privasi
-                    </a>
-                    {" kami."}
-                </p>
-            </div>
-        </Section>
-    </Background>
-)
+    <div className="mx-auto max-w-2xl px-6 pb-28 pt-10 text-center lg:pt-16">
+      <span className="eyebrow">Akun &amp; data</span>
+      <h1 className="mt-5 font-display text-4xl font-semibold leading-tight text-mist sm:text-5xl">
+        Hapus akun dan data
+      </h1>
 
-export default Delete
+      <div className="card mt-12 p-8 text-left sm:p-10">
+        <p className="text-lg leading-8 text-slate">
+          {'Untuk menghapus akun dan data Suntuk, kirim permintaan ke '}
+          <a
+            href={`mailto:${AppConfig.contact_email}?subject=Delete%20Account`}
+            className="text-glow hover:underline"
+          >
+            {AppConfig.contact_email}
+          </a>
+          {'.'}
+        </p>
+        <p className="mt-4 text-lg leading-8 text-slate">
+          {'Proses penghapusan akan diproses sesuai dengan '}
+          <a
+            href={AppConfig.privacy_policy_url}
+            className="text-glow hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Kebijakan Privasi
+          </a>
+          {' kami.'}
+        </p>
+      </div>
+    </div>
+  </PageShell>
+);
+
+export default Delete;

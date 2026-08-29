@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { AppConfig } from '../utils/AppConfig';
 import { Button } from '../button/Button';
 import { GooglePlayIcon } from '../button/GooglePlayIcon';
-import { Logo } from './Logo';
+import { SiteNav } from '../layout/SiteNav';
 
 type IToggle = {
   label: string;
@@ -21,14 +21,7 @@ const Hero = () => (
     <div className="orb orb-glow -top-32 -right-24 h-[26rem] w-[26rem]" />
     <div className="orb orb-navy top-40 -left-32 h-[30rem] w-[30rem]" />
 
-    <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-      <Link href="/" className="text-mist">
-        <Logo xl />
-      </Link>
-      <Link href={AppConfig.play_store_url}>
-        <Button variant="outline">Download</Button>
-      </Link>
-    </div>
+    <SiteNav />
 
     <div className="mx-auto grid max-w-6xl items-center gap-16 px-6 pb-28 pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:pt-20">
       <div>
